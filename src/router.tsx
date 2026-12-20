@@ -13,10 +13,11 @@ export const getRouter = () => {
   // One client per request: a module-level QueryClient leaks cached data between SSR requests.
   const queryClient = new QueryClient();
 
+  const basepath = pagesBasepath();
   const router = createRouter({
+    ...(basepath ? { basepath } : {}),
     routeTree,
     context: { queryClient },
-    basepath: pagesBasepath(),
     scrollRestoration: true,
     // Lets Query own freshness; set caching defaults on the QueryClient, not the router.
     defaultPreloadStaleTime: 0,
