@@ -7,7 +7,7 @@ import { SiteNav } from "./SiteNav";
 
 export function Hero() {
   return (
-    <section id="top" className="relative isolate flex h-svh min-h-[600px] flex-col overflow-hidden bg-night">
+    <section id="top" className="relative isolate flex min-h-[max(600px,100svh)] flex-col overflow-hidden bg-night">
       <picture>
         <source media="(max-aspect-ratio: 1/1)" srcSet={heroMobile} width={1024} height={1536} />
         <img
@@ -32,14 +32,13 @@ export function Hero() {
       <SiteNav />
 
       <div className="mx-auto flex w-full max-w-[1500px] flex-1 flex-col justify-center px-5 pt-24 pb-24 sm:px-8 lg:px-14 portrait:justify-between portrait:pt-28">
-        <div className="max-w-2xl">
+        <div className="w-full min-w-0">
           <h1
             lang="en"
-            className="font-display w-max pr-[0.05em] text-[min(13vw,4.5rem)] leading-[0.95] font-medium tracking-[0.06em] uppercase text-gold-foil landscape:text-[min(7.4vw,7.5rem)]"
+            className="font-display text-[min(12vw,4.5rem)] leading-[1.05] font-medium tracking-[0.045em] uppercase text-[#f3dc9d] landscape:text-[min(6.9vw,6.75rem)]"
           >
             Hogwarts
-            <br />
-            Legacy
+            <span className="block text-[#e1bf7c]">Legacy</span>
           </h1>
           <p className="mt-6 max-w-md font-heading text-[1.6rem] leading-snug text-parchment italic sm:text-3xl">
             Ваша история начинается на пятом курсе
