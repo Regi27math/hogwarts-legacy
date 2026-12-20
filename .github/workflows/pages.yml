@@ -24,9 +24,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      # npm ci needs package-lock.json; the project ships bun.lock, so fall back until one is committed.
+      - uses: oven-sh/setup-bun@v2
       - name: Install dependencies
-        run: if [ -f package-lock.json ]; then npm ci; else npm install; fi
+        run: bun install --frozen-lockfile
       - name: Build
         run: npm run build
       - name: Prepare static site in dist
