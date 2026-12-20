@@ -35,7 +35,7 @@ export function Hero() {
         <div className="max-w-2xl">
           <h1
             lang="en"
-            className="font-display text-[clamp(2.9rem,13vw,4.5rem)] leading-[0.95] font-medium tracking-[0.06em] uppercase text-gold-foil landscape:text-[clamp(3rem,7.4vw,7.5rem)]"
+            className="font-display w-max pr-[0.05em] text-[min(13vw,4.5rem)] leading-[0.95] font-medium tracking-[0.06em] uppercase text-gold-foil landscape:text-[min(7.4vw,7.5rem)]"
           >
             Hogwarts
             <br />
