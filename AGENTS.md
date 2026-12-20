@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Single-page site: all sections live in `src/components/site/` and are composed in `src/routes/index.tsx`; navigation is plain `#anchor` links, no extra routes. Why: the site must work as one static file.
+- Images are local WebP files imported from `src/assets`, never remote URLs. Why: the static GitHub Pages copy must be self-contained.
+- GitHub Pages build: `GITHUB_PAGES=true npm run build` then `node scripts/pages-postbuild.mjs` gives a static `dist/` with `base: "./"`; without the variable the normal Lovable build is unchanged. Why: TanStack Start emits a server bundle and absolute script URLs by default.
+- No server functions or database. Why: the static copy has no server.

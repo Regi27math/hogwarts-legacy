@@ -1,23 +1,48 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import heroMobile from "@/assets/hero-mobile.webp";
+import heroWide from "@/assets/hero-wide.webp";
+import { Album } from "@/components/site/Album";
+import { AreaMap } from "@/components/site/AreaMap";
+import { Hero } from "@/components/site/Hero";
+import { Houses } from "@/components/site/Houses";
+import { SiteFooter } from "@/components/site/SiteFooter";
+import { Story } from "@/components/site/Story";
+
+const TITLE = "Hogwarts Legacy — ваша история начинается на пятом курсе";
+const DESCRIPTION =
+  "Фан-путеводитель по Hogwarts Legacy на русском: завязка без спойлеров, карта Хогвартса, Хогсмида и Запретного леса, четыре факультета и альбом иллюстраций.";
+
+// No og:image here: bundled assets resolve to relative URLs, which social cards cannot use.
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [
+      { rel: "preload", as: "image", href: heroWide, media: "(min-aspect-ratio: 1001/1000)", fetchPriority: "high" },
+      { rel: "preload", as: "image", href: heroMobile, media: "(max-aspect-ratio: 1/1)", fetchPriority: "high" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <main>
+        <Hero />
+        <Story />
+        <AreaMap />
+        <Houses />
+        <Album />
+      </main>
+      <SiteFooter />
+    </>
   );
 }
